@@ -58,6 +58,13 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(4vw,16px);max
 .links a{flex:none;text-decoration:none;font-size:14.5px;padding:10px 11px;border-radius:99px;color:var(--soft)}
 .links a:hover,.links a.on{color:var(--ink);background:var(--sand)}
 .links a.cta{background:var(--wine);color:#fff;padding-inline:18px}
+.mnav{display:none}
+@media(max-width:760px){
+ nav .wrap{padding:8px 10px}.mono,.links{display:none}
+ .mnav{display:flex;gap:6px;width:100%}
+ .mnav a{flex:1;text-align:center;text-decoration:none;font:400 15px Jost;padding:11px 4px;border-radius:99px;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+ .mnav a.on{background:var(--wine);border-color:var(--wine);color:#fff}
+}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,72px) max(5vw,18px) clamp(56px,6vw,90px)}
@@ -246,6 +253,7 @@ footer p{margin:10px 0 0;font-size:15px}
   <div class="links" id="links">
    <a href="#story">Our story</a><a href="#celebrations">Celebrations</a><a href="#directions">Directions</a><a href="#day">The day</a><a href="#colours">Colours</a><a href="#stay">Travel</a><a href="#gallery">Gallery</a><a href="#share">Share photos</a><a href="#faq">FAQ</a><a href="#rsvp" data-rsvp hidden>RSVP</a><a class="cta" href="#entry">Entry &amp; QR pass</a>
   </div>
+  <div class="mnav" id="mnav"><a href="#celebrations">When</a><a href="#entry">Entry</a><a href="#directions">Directions</a><a href="#share">Photos</a></div>
  </div>
 </nav>
 
@@ -512,7 +520,7 @@ const CONFIG={
     reception:{address:"AGNL Garden, Gudu, Abuja, Nigeria",
             map:""}
   },
-  photoAlbum:"",  // Google Photos SHARE link (photos.app.goo.gl/... or photos.google.com/share/...)
+  photoAlbum:"https://photos.app.goo.gl/C8bVEfvxWjJK6mRe6",  // Google Photos SHARE link (photos.app.goo.gl/... or photos.google.com/share/...)
   noSignIn:"https://www.dropbox.com/request/2yrzgaaldwvx5mufj0bl", // Dropbox file request: no account needed
   whatsapp:""   // optional, e.g. "2348012345678": shows the RSVP section when set
 };
@@ -592,7 +600,7 @@ if(CONFIG.whatsapp){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 $$('.rev').forEach(el=>io.observe(el));
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
-  $$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id&&!a.classList.contains('cta')))}}),{rootMargin:'-45% 0px -50% 0px'});
+  $$('#links a,#mnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id&&!a.classList.contains('cta')))}}),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>navIO.observe(s));
 }
 </script>
